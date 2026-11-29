@@ -12,6 +12,23 @@ cargo test
 
 GPL-3.0-or-later
 
+
+## Commands
+
+```sh
+usage: sigmaos-postgresql <command> [args]
+commands:
+  set host <h> port <p> db <d> user <u>   configure connection
+  ssl <disable|prefer|require|verify-full> set SSL mode
+  timeout <secs>                      set connect timeout
+  show                                 show current config
+  dsn                                  print libpq DSN (password from PGPASSWORD)
+  jdbc                                 print JDBC URL
+  status                               config path + summary
+```
+
+Run `sigmaos-postgresql --help` (or with no arguments) for usage.
+
 ## See Also
 
 Related SigmaOS **data-science** repositories:

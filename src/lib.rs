@@ -126,4 +126,90 @@ mod tests {
         // Assert
         assert_eq!(jdbc, "jdbc:postgresql://localhost:5432/testdb");
     }
+
+    #[test]
+    fn test_empty_database_rejected() {
+        // Arrange / Act
+        let result = PostgresConfig::new("host", 5432, "  ", "user");
+
+        // Assert
+        assert_eq!(result, Err(PostgresError::EmptyDatabase));
+    }
+
+    #[test]
+    fn test_invalid_port_zero() {
+        // Arrange / Act
+        let result = PostgresConfig::new("host", 0, "db", "user");
+
+        // Assert
+        assert_eq!(result, Err(PostgresError::InvalidPort));
+    }
+
+    #[test]
+    fn test_ssl_modes() {
+        // Arrange
+        let mut cfg = PostgresConfig::new("host", 5432, "db", "user").unwrap();
+
+        // Act / Assert
+        cfg.ssl_mode = SslMode::Disable;
+        assert!(cfg.to_dsn().contains("sslmode=disable"));
+
+        cfg.ssl_mode = SslMode::Prefer;
+        assert!(cfg.to_dsn().contains("sslmode=prefer"));
+
+        cfg.ssl_mode = SslMode::Require;
+        assert!(cfg.to_dsn().contains("sslmode=require"));
+
+        cfg.ssl_mode = SslMode::VerifyFull;
+        assert!(cfg.to_dsn().contains("sslmode=verify-full"));
+    }
+
+    #[test]
+    fn test_custom_timeout() {
+        // Arrange
+        let mut cfg = PostgresConfig::new("host", 5432, "db", "user").unwrap();
+        cfg.connect_timeout_secs = 30;
+
+        // Act
+        let dsn = cfg.to_dsn();
+
+        // Assert
+        assert!(dsn.contains("connect_timeout=30"));
+    }
+
+    #[test]
+    fn test_default_timeout() {
+        // Arrange
+        let cfg = PostgresConfig::new("host", 5432, "db", "user").unwrap();
+
+        // Act
+        let dsn = cfg.to_dsn();
+
+        // Assert
+        assert!(dsn.contains("connect_timeout=10"));
+    }
+
+    #[test]
+    fn test_dsn_with_empty_password() {
+        // Arrange
+        let cfg = PostgresConfig::new("host", 5432, "db", "user").unwrap();
+
+        // Act
+        let dsn = cfg.to_dsn();
+
+        // Assert
+        assert!(dsn.contains("user:@"));
+    }
+
+    #[test]
+    fn test_jdbc_url_different_host() {
+        // Arrange
+        let cfg = PostgresConfig::new("remote.db.example.com", 5433, "production", "admin").unwrap();
+
+        // Act
+        let jdbc = cfg.to_jdbc_url();
+
+        // Assert
+        assert_eq!(jdbc, "jdbc:postgresql://remote.db.example.com:5433/production");
+    }
 }

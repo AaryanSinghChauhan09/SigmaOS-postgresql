@@ -14,7 +14,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".config");
             p
         });
@@ -62,12 +64,20 @@ fn main() {
     let result: Result<(), String> = (|| {
         match args[0].as_str() {
             "set" => {
-                if args.len() != 9 || args[1] != "host" || args[3] != "port" || args[5] != "db" || args[7] != "user" {
-                    return Err("usage: sigmaos-postgresql set host <h> port <p> db <d> user <u>".into());
+                if args.len() != 9
+                    || args[1] != "host"
+                    || args[3] != "port"
+                    || args[5] != "db"
+                    || args[7] != "user"
+                {
+                    return Err(
+                        "usage: sigmaos-postgresql set host <h> port <p> db <d> user <u>".into(),
+                    );
                 }
                 let port: u16 = args[4].parse().map_err(|_| "invalid port".to_string())?;
                 cfg = Some(
-                    PostgresConfig::new(&args[2], port, &args[6], &args[8]).map_err(|e| e.to_string())?,
+                    PostgresConfig::new(&args[2], port, &args[6], &args[8])
+                        .map_err(|e| e.to_string())?,
                 );
                 save(cfg.as_ref().unwrap())?;
                 println!("configured {}:{}/{} as {}", args[2], port, args[6], args[8]);
@@ -76,7 +86,9 @@ fn main() {
                 if args.len() != 2 {
                     return Err("usage: sigmaos-postgresql ssl <mode>".into());
                 }
-                let c = cfg.as_mut().ok_or_else(|| "no connection configured".to_string())?;
+                let c = cfg
+                    .as_mut()
+                    .ok_or_else(|| "no connection configured".to_string())?;
                 c.ssl_mode = match args[1].as_str() {
                     "disable" => SslMode::Disable,
                     "prefer" => SslMode::Prefer,
@@ -91,7 +103,9 @@ fn main() {
                 if args.len() != 2 {
                     return Err("usage: sigmaos-postgresql timeout <secs>".into());
                 }
-                let c = cfg.as_mut().ok_or_else(|| "no connection configured".to_string())?;
+                let c = cfg
+                    .as_mut()
+                    .ok_or_else(|| "no connection configured".to_string())?;
                 c.connect_timeout_secs = args[1].parse().map_err(|_| "invalid secs".to_string())?;
                 save(c)?;
                 println!("connect_timeout={}s", args[1]);

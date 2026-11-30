@@ -74,8 +74,13 @@ impl PostgresConfig {
         };
         format!(
             "postgresql://{}:{}@{}:{}/{}?sslmode={}&connect_timeout={}",
-            self.username, password, self.host, self.port,
-            self.database, ssl, self.connect_timeout_secs
+            self.username,
+            password,
+            self.host,
+            self.port,
+            self.database,
+            ssl,
+            self.connect_timeout_secs
         )
     }
 
@@ -204,12 +209,16 @@ mod tests {
     #[test]
     fn test_jdbc_url_different_host() {
         // Arrange
-        let cfg = PostgresConfig::new("remote.db.example.com", 5433, "production", "admin").unwrap();
+        let cfg =
+            PostgresConfig::new("remote.db.example.com", 5433, "production", "admin").unwrap();
 
         // Act
         let jdbc = cfg.to_jdbc_url();
 
         // Assert
-        assert_eq!(jdbc, "jdbc:postgresql://remote.db.example.com:5433/production");
+        assert_eq!(
+            jdbc,
+            "jdbc:postgresql://remote.db.example.com:5433/production"
+        );
     }
 }

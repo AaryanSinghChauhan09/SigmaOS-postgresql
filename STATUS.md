@@ -13,7 +13,7 @@
 - **Language/build:** Rust; Cargo.
 - **Tests:** 14 library tests, 10 CLI state tests, and 2 CLI integration tests.
 - **CI:** Rust formatting, clippy, build, and test workflow.
-- **Branch:** `fix/postgresql-secure-config`; merge to `main` after checks pass.
+- **Branch:** `main`; the tested security and persistence changes are merged.
 - **Origin:** `https://github.com/AaryanSinghChauhan09/SigmaOS-postgresql.git`.
 
 ## Connections
@@ -42,9 +42,8 @@
 
 ## Development plan
 
-1. Merge and publish the tested security and persistence improvements.
-2. Keep URI and persistence behavior covered by deterministic tests.
-3. Add a client adapter only after its owner and contract are recorded in the
+1. Keep URI and persistence behavior covered by deterministic tests.
+2. Add a client adapter only after its owner and contract are recorded in the
    central registry.
 
 ## Change log

@@ -1,18 +1,33 @@
-# SigmaOS-postgresql — Agent Guidelines
+# AGENTS.md — SigmaOS-postgresql
 
 ## Component Purpose
-PostgreSQL connection config manager and DSN builder in Rust.
 
-## Principles Applied
-- Single Responsibility
-- Error Handling
-- Memory Safety
-- Safe Concurrency
+PostgreSQL connection configuration manager and password-free URI builder.
+This component stores connection settings but does not establish database
+connections.
 
-## Do Not
-- Use unsafe code
-- Hardcode credentials
-- Skip error handling
+## Build & Test
 
-## Testing
-Run: cargo test
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
+```
+
+## Rules
+
+- Single `main` branch; feature branches are for tested changes and merge back
+  after all checks pass.
+- No unsafe code, hardcoded credentials, or secrets in logs and output.
+- Keep passwords out of config files and generated URIs; clients read
+  `PGPASSWORD` from their process environment.
+- Persist config with owner-only permissions and atomic replacement.
+- Reject symlink config files and tighten permissions on existing state.
+- Treat malformed state and invalid connection fields as errors; do not silently
+  replace them with defaults.
+- Keep `COMPONENT.toml`, registry metadata, README, status, changelog, CI, and
+  Wiki staging consistent.
+- Read `.agents/skills/sigmaos-postgresql-maintenance/SKILL.md` before changing
+  connection validation, URI rendering, config persistence, CLI behavior, or
+  tests.

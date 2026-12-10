@@ -1,18 +1,17 @@
 # SigmaOS-postgresql
 
-PostgreSQL connection config manager and DSN builder in Rust
+SigmaOS-postgresql stores connection settings and creates password-free
+connection URIs. It does not connect to a database.
 
-## Overview
+## Pages
 
-`SigmaOS-postgresql` is a SigmaOS component repository. It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+- [Component guide](postgresql_Wiki.md) — commands, security, persistence,
+  interfaces, and development plan.
+- [Repository README](../README.md)
+- [Current status and agent rules](../STATUS.md)
 
-## Component Contract
+## Contract
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
-
-## See Also
-
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+The component provides `postgresql_connection_config` and
+`postgresql_dsn_builder`. No direct SigmaOS component dependencies are
+declared.

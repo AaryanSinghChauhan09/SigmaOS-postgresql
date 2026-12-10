@@ -1,64 +1,54 @@
-# SigmaOS-postgresql — Status, Connections & AI Agent Development Rules
+# SigmaOS-postgresql Status and Development Rules
 
-> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-postgresql` | **License:** `GPL-3.0-or-later`
+> Last inspected: 2026-12-10. The current code change passed formatting,
+> clippy, build, unit, and CLI integration checks on Linux.
 
-## 1. Current Working Status
+## Current status
 
-- **Description:** PostgreSQL connection config manager and DSN builder in Rust
-- **Working State:** **Implemented & Tested**
-- **Component Metadata:** Name `SigmaOS-postgresql` · Version `0.1.0` · Kind `app_integration` · Category `data-science`
-- **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
-- **Primary Language & Build:** `Rust` (`Cargo.toml`)
-- **Codebase Footprint:** 3 source file(s), 401 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: Yes
-- **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
-- **Cargo Crates:** `clap`, `serde`, `serde_json`, `thiserror`
-- **CI Workflows:** `ci.yml`
-- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-postgresql.git` · Last Commit: `08a0394 (2026-12-07) ci: include default branch in workflow triggers` · Dirty Paths: 2
+- **Component:** `SigmaOS-postgresql`
+- **Purpose:** Connection-profile storage and password-free connection URI
+  generation. It does not establish database connections.
+- **Declared maturity:** `Implemented` in `COMPONENT.toml`.
+- **License:** GPL-3.0-or-later.
+- **Language/build:** Rust; Cargo.
+- **Tests:** 14 library tests, 10 CLI state tests, and 2 CLI integration tests.
+- **CI:** Rust formatting, clippy, build, and test workflow.
+- **Branch:** `fix/postgresql-secure-config`; merge to `main` after checks pass.
+- **Origin:** `https://github.com/AaryanSinghChauhan09/SigmaOS-postgresql.git`.
 
-## 2. Connection Status (SigmaOS Fleet Interconnectivity)
+## Connections
 
-- **Provides:** None declared
-- **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
-- **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
-- **GitHub Wiki Staging (`wiki/`):** Present & Clean
-- **Reverse Dependents (0):** None
-- **Declared Dependencies (0, 0 unresolved):**
-- None declared (`depends_on = []`).
+- **Provides:** `postgresql_connection_config`, `postgresql_dsn_builder`.
+- **Dependencies:** None declared.
+- **Direct dependents:** None currently declare these interfaces.
+- **Interconnect helper:** `tools-sigmaos.sh`.
+- **Wiki staging:** `wiki/Home.md`, `wiki/postgresql_Wiki.md`.
 
-## 3. AI Agent Rules for Future Development
+## Agent and contributor rules
 
-### 3.1 Core SigmaOS Engineering Rules (Mandatory)
+- Read `.agents/skills/sigmaos-postgresql-maintenance/SKILL.md` before
+  modifying connection validation, URI rendering, persistence, CLI behavior,
+  or tests.
+- Keep passwords out of persisted config and output. External clients read
+  `PGPASSWORD` from their own process environment.
+- Preserve atomic replacement, private Unix permissions, fail-fast config
+  errors, and password-free URI output.
+- Keep contracts and status truthful; this component configures connections
+  but does not connect to a server.
+- Use Arrange-Act-Assert tests for success and invalid-input paths. Run the
+  formatting, clippy, build, and test gates before merging.
+- Use only `main` for routine work; feature branches are temporary and merge
+  after checks pass. Never commit secrets.
 
-- **No Demo & No Stub:** Every scaffold or placeholder must be upgraded to real, tested, production-ready code. Never leave `todo!()`, `unimplemented!()`, or dummy outputs.
-- **SigmaOS Identity Only:** Shipped code, comments, UI strings, and docs must carry SigmaOS identity only — never reference upstream/external project names in shipped code or UI.
-- **Verification Gate:** Before marking any change done:
-  - Enforce `#![forbid(unsafe_code)]` in crate root (`src/lib.rs` / `src/main.rs`).
-  - Run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build`, and `cargo test`.
-- **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
-- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
-- **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
+## Development plan
 
-### 3.2 Domain-Specific Rules (Databases, Storage Engines, Search & BI Analytics)
+1. Merge and publish the tested security and persistence improvements.
+2. Keep URI and persistence behavior covered by deterministic tests.
+3. Add a client adapter only after its owner and contract are recorded in the
+   central registry.
 
-Architectural and reliability patterns inspired by mature open-source components in this domain:
+## Change log
 
-- **Comparable Open-Source Inspirations:** SQLite & PostgreSQL (WAL, ACID transactions, query planning); DuckDB & Apache Arrow (columnar vectorized analytics); Tantivy & RocksDB (inverted indexes & LSM-tree compaction).
-
-- Enforce transactional integrity (WAL/MVCC) and parameterized query interfaces to eliminate injection classes.
-- Bound memory pools, cache sizes, and result-set streaming so large queries cannot OOM the host.
-- Separate storage engine internals from SQL/query parsing and presentation/BI layers.
-- Include crash-recovery, concurrency-contention, and boundary-type tests.
-
-## 4. Future Development Plan (Open-Source Inspired Roadmap)
-
-### 4.1 Immediate Actions (Stabilize & Verify)
-
-- [ ] Maintain `cargo test` / CI green status and keep `COMPONENT.toml` & `wiki/` synced with fleet changes.
-
-### 4.2 Architecture & Feature Roadmap (Databases, Storage Engines, Search & BI Analytics)
-
-1. Implement WAL-backed ACID transactions, vectorized query execution, and bounded buffer pools (SQLite/DuckDB pattern).
-2. Add deterministic crash-recovery, lock-contention, and SQL/query fuzzing tests.
-3. Expose clean Arrow/JSON streaming connectors for SigmaOS BI and analytics siblings.
+- 2026-12-10: Removed passwords from generated URIs, encoded URI values,
+  validated hosts, added private atomic config persistence, explicit corrupt
+  state handling, CLI recovery, and a repo-scoped maintenance skill.

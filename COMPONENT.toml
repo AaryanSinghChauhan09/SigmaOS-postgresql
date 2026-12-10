@@ -1,6 +1,19 @@
 [component]
 name = "SigmaOS-postgresql"
-description = "PostgreSQL connection config manager and DSN builder in Rust"
-category = "data-science"
+kind = "cli_tool"
+version = "0.1.0"
+format = "source"
+id = "sigmaos-postgresql"
+description = "PostgreSQL connection configuration manager and password-free DSN builder"
+category = "Database"
 license = "GPL-3.0-or-later"
 language = "rust"
+
+[contract]
+provides = ["postgresql_connection_config", "postgresql_dsn_builder"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo fmt --all -- --check; cargo clippy --all-targets --all-features -- -D warnings; cargo build; cargo test"
+next_milestone = "Integrate configuration with a SigmaOS-owned database client"

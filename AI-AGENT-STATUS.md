@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-postgresql
-- **Description:** PostgreSQL connection config manager and DSN builder in Rust
-- **Implementation:** Rust crate — 2 source file(s), ~369 LOC
-- **Language:** rust · **Maturity:** unknown
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Description:** PostgreSQL connection configuration manager and password-free DSN builder
+- **Implementation:** Rust crate — 2 source file(s), ~861 LOC
+- **Language:** rust · **Maturity:** Implemented
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** docs: record PostgreSQL main branch status (2026-12-10)
 - **Working tree:** clean
 
 ## Connection status
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** —
+- **Provides:** postgresql_connection_config, postgresql_dsn_builder
 - **Depends on:** —
 
 ## AI agent rules for future development

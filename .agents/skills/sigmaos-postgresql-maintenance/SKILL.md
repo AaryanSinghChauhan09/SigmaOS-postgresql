@@ -1,6 +1,6 @@
 ---
 name: sigmaos-postgresql-maintenance
-description: Maintain SigmaOS-postgresql connection validation, password-free URI output, private config persistence, and CLI tests.
+description: " Maintain SigmaOS-postgresql connection validation, password-free URI output, private config persistence, and CLI tests."
 ---
 
 # SigmaOS-postgresql Maintenance

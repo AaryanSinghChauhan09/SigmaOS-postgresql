@@ -31,3 +31,7 @@ cargo test
 - Read `.agents/skills/sigmaos-postgresql-maintenance/SKILL.md` before changing
   connection validation, URI rendering, config persistence, CLI behavior, or
   tests.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-postgresql-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.

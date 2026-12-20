@@ -1,44 +1,54 @@
 ---
 name: sigmaos-postgresql-maintenance
-description: " Maintain SigmaOS-postgresql connection validation, password-free URI output, private config persistence, and CLI tests."
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-postgresql.
 ---
 
-# SigmaOS-postgresql Maintenance
+# SigmaOS-postgresql — Component Maintenance Skill
 
-Use this skill when changing connection settings, URI generation, config
-storage, CLI behavior, tests, or related documentation.
+Use this skill whenever modifying `SigmaOS-postgresql` code, tests, manifests, or documentation.
 
-## Source of truth
+## 1. Component Identity
 
-- `COMPONENT.toml` defines the component contract and maturity.
-- `src/lib.rs` owns connection validation, URI rendering, and typed errors.
-- `src/main.rs` owns config path selection, JSON persistence, and commands.
-- `tests/cli.rs` covers observable CLI behavior with isolated config paths.
-- `README.md`, `STATUS.md`, and `wiki/postgresql_Wiki.md` describe supported
-  behavior and limitations.
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-postgresql` |
+| **Kebab** | `postgresql` |
+| **Description** | PostgreSQL connection configuration manager and password-free DSN builder |
+| **Version** | 0.1.0 |
+| **Kind** | cli_tool |
+| **Category** | Database |
+| **Language** | rust |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Not recorded |
+| **Provides** | "postgresql_connection_config", "postgresql_dsn_builder" |
+| **Depends on** | None declared |
 
-## Change guidance
+## 2. Current Status
 
-- Never put passwords in the persisted config or generated URI. Rely on the
-  caller's `PGPASSWORD` environment when an external client authenticates.
-- Validate hosts as IP addresses or DNS names and percent-encode URI fields.
-  Bracket IPv6 literals in URI authorities.
-- Keep config updates atomic: create a unique temporary file in the target
-  directory, write and sync it, rename it into place, then sync the directory
-  where supported.
-- On Unix, keep the app config directory mode `0700` and config file mode
-  `0600`, and tighten existing files on load. Reject symlink config files and
-  unknown JSON fields so credential fields cannot be silently retained. Do
-  not fall back to shared temporary directories when home config paths are
-  unavailable.
-- Distinguish missing config from unreadable or malformed config. Let the
-  explicit `set` command recover by replacing invalid state.
-- Keep component dependencies explicit. Do not declare a client dependency
-  until this component actually calls that client.
-- Tests use unique temporary paths and Arrange-Act-Assert; avoid process-global
-  environment mutation inside parallel unit tests.
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## Required checks
+## 3. Rules & Guidelines
+
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
+
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
+
+### 3.2 Component-Specific Rules
+
+### Component-Specific Rules
+<Add domain-specific rules for this component's area of operation.>
+
+
+### 3.3 Build & Test Commands
 
 ```sh
 cargo fmt --all -- --check
@@ -47,5 +57,46 @@ cargo build
 cargo test
 ```
 
-Do not claim runtime database connectivity: this component builds connection
-configuration and URIs but does not connect to a database.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| Open-source OS equivalent | Core functionality | See STATUS.md | No competitor gap analysis recorded | Complete gap analysis for this component |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-postgresql`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-postgresql-maintenance/SKILL.md
+Load: skills/sigmaos-postgresql-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.

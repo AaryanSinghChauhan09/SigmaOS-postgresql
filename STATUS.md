@@ -51,3 +51,16 @@
 - 2026-12-10: Removed passwords from generated URIs, encoded URI values,
   validated hosts, added private atomic config persistence, explicit corrupt
   state handling, CLI recovery, and a repo-scoped maintenance skill.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** Integrate configuration with a SigmaOS-owned database client
+- **Test evidence:** cargo fmt --all -- --check; cargo clippy --all-targets --all-features -- -D warnings; cargo build; cargo test
+- Declared next milestone: Integrate configuration with a SigmaOS-owned database client
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->

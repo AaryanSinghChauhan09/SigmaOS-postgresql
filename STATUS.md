@@ -18,7 +18,7 @@
 
 ## Connections
 
-- **Provides:** `postgresql_connection_config`, `postgresql_dsn_builder`.
+- **Provides:** `postgresql_connection_config`, `postgresql_dsn_builder`
 - **Dependencies:** None declared.
 - **Direct dependents:** None currently declare these interfaces.
 - **Interconnect helper:** `tools-sigmaos.sh`.

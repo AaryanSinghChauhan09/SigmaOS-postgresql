@@ -3,7 +3,7 @@ name = "sigmaos-postgresql"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Project"]
-description = "PostgreSQL connection config manager and DSN builder in Rust"
+description = "PostgreSQL connection configuration manager and password-free DSN builder"
 license = "GPL-3.0-or-later"
 readme = "README.md"
 
